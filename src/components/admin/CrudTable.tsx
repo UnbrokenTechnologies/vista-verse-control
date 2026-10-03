@@ -52,7 +52,7 @@ export function CrudTable({
     const { error } = id
       ? await db.from(table).update(values).eq("id", id)
       : await db.from(table).insert(values);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Saved");
     setEditing(null);
     qc.invalidateQueries();
@@ -61,7 +61,7 @@ export function CrudTable({
   async function remove(id: string) {
     if (!confirm("Delete this item?")) return;
     const { error } = await db.from(table).delete().eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     qc.invalidateQueries();
   }
 
