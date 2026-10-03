@@ -3,9 +3,9 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 
 type Props = {
-  packageId?: string;
-  destination?: string;
-  compact?: boolean;
+  packageId?: string | undefined;
+  destination?: string | undefined;
+  compact?: boolean | undefined;
 };
 
 export function EnquiryForm({ packageId, destination, compact }: Props) {

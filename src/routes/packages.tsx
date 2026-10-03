@@ -4,18 +4,18 @@ import { PackageCard } from "@/components/site/PackageCard";
 import { useCategories, useDestinations, usePackages } from "@/lib/cms";
 
 type PackageSearch = {
-  category?: string;
-  destination?: string;
-  maxPrice?: number;
-  q?: string;
+  category?: string | undefined;
+  destination?: string | undefined;
+  maxPrice?: number | undefined;
+  q?: string | undefined;
 };
 
 export const Route = createFileRoute("/packages")({
   validateSearch: (search: Record<string, unknown>): PackageSearch => ({
-    category: typeof search.category === "string" ? search.category : undefined,
-    destination: typeof search.destination === "string" ? search.destination : undefined,
-    maxPrice: search.maxPrice ? Number(search.maxPrice) : undefined,
-    q: typeof search.q === "string" ? search.q : undefined,
+    category: typeof search["category"] === "string" ? search["category"] : undefined,
+    destination: typeof search["destination"] === "string" ? search["destination"] : undefined,
+    maxPrice: search["maxPrice"] ? Number(search["maxPrice"]) : undefined,
+    q: typeof search["q"] === "string" ? search["q"] : undefined,
   }),
   head: () => ({
     meta: [
@@ -40,7 +40,7 @@ function PackagesPage() {
   const { data: categories } = useCategories();
   const { data: destinations } = useDestinations();
   const { data: packages, isLoading } = usePackages({
-    categorySlug: search.category,
+    categorySlug: search["category"],
     destinationSlug: search.destination,
     maxPrice: search.maxPrice,
     search: search.q,
@@ -60,12 +60,12 @@ function PackagesPage() {
 
       <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
         <div className="mb-8 flex flex-wrap gap-2">
-          <FilterChip to={{ category: undefined }} active={!search.category} label="All packages" />
+          <FilterChip to={{ category: undefined }} active={!search["category"]} label="All packages" />
           {(categories ?? []).map((cat) => (
             <FilterChip
               key={cat.id}
               to={{ category: cat.slug }}
-              active={search.category === cat.slug}
+              active={search["category"] === cat.slug}
               label={cat.name}
             />
           ))}

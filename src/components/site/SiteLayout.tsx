@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Menu, Phone, MessageCircle, X } from "lucide-react";
 import { useNavItems, useSiteSettings } from "@/lib/cms";
 
-function Brand({ settings }: { settings?: { company_name?: string } | null }) {
+function Brand({ settings }: { settings?: { company_name?: string } | null | undefined }) {
   const name = settings?.company_name ?? "Vantora Travels";
   return (
     <Link to="/" className="flex items-center gap-2">
