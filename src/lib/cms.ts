@@ -90,10 +90,10 @@ export function useCategories() {
 }
 
 export type PackageFilters = {
-  categorySlug?: string;
-  destinationSlug?: string;
-  search?: string;
-  maxPrice?: number;
+  categorySlug?: string | undefined;
+  destinationSlug?: string | undefined;
+  search?: string | undefined;
+  maxPrice?: number | undefined;
   featuredOnly?: boolean;
 };
 
