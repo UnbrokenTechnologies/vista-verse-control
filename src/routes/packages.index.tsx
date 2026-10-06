@@ -10,7 +10,7 @@ type PackageSearch = {
   q?: string | undefined;
 };
 
-export const Route = createFileRoute("/packages")({
+export const Route = createFileRoute("/packages/")({
   validateSearch: (search: Record<string, unknown>): PackageSearch => ({
     category: typeof search["category"] === "string" ? search["category"] : undefined,
     destination: typeof search["destination"] === "string" ? search["destination"] : undefined,
