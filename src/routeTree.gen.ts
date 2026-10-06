@@ -83,9 +83,9 @@ const DestinationsIndexRoute = DestinationsIndexRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const DestinationsSlugRoute = DestinationsSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => DestinationsRoute,
+  id: '/destinations/$slug',
+  path: '/destinations/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const PackagesIndexRoute = PackagesIndexRouteImport.update({
   id: '/packages/',
@@ -93,9 +93,9 @@ const PackagesIndexRoute = PackagesIndexRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const PackagesSlugRoute = PackagesSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => PackagesRoute,
+  id: '/packages/$slug',
+  path: '/packages/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
@@ -374,6 +374,8 @@ export interface RootRouteChildren {
   BlogRoute: typeof BlogRoute
   ContactRoute: typeof ContactRoute
   OffersRoute: typeof OffersRoute
+  DestinationsSlugRoute: typeof DestinationsSlugRoute
+  PackagesSlugRoute: typeof PackagesSlugRoute
   DestinationsIndexRoute: typeof DestinationsIndexRoute
   PackagesIndexRoute: typeof PackagesIndexRoute
 }
@@ -445,10 +447,10 @@ declare module '@tanstack/react-router' {
     }
     '/destinations/$slug': {
       id: '/destinations/$slug'
-      path: '/$slug'
+      path: '/destinations/$slug'
       fullPath: '/destinations/$slug'
       preLoaderRoute: typeof DestinationsSlugRouteImport
-      parentRoute: typeof DestinationsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/packages/': {
       id: '/packages/'
@@ -459,10 +461,10 @@ declare module '@tanstack/react-router' {
     }
     '/packages/$slug': {
       id: '/packages/$slug'
-      path: '/$slug'
+      path: '/packages/$slug'
       fullPath: '/packages/$slug'
       preLoaderRoute: typeof PackagesSlugRouteImport
-      parentRoute: typeof PackagesRoute
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
@@ -639,6 +641,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlogRoute: BlogRoute,
   ContactRoute: ContactRoute,
   OffersRoute: OffersRoute,
+  DestinationsSlugRoute: DestinationsSlugRoute,
+  PackagesSlugRoute: PackagesSlugRoute,
   DestinationsIndexRoute: DestinationsIndexRoute,
   PackagesIndexRoute: PackagesIndexRoute,
 }
