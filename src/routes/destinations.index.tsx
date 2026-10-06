@@ -3,7 +3,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { useDestinations } from "@/lib/cms";
 import { imageFor, rupees } from "@/lib/images";
 
-export const Route = createFileRoute("/destinations")({
+export const Route = createFileRoute("/destinations/")({
   head: () => ({
     meta: [
       { title: "Destinations we plan trips to — Vantora Travels" },
