@@ -2,10 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { useSiteSettings } from "@/lib/cms";
+import { validMapEmbed } from "@/components/site/CompanyBrand";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Contact us & plan your trip — Vantora Travels" },
       { name: "description", content: "Call, WhatsApp or send an enquiry — a travel expert replies within 2 hours." },
       { property: "og:title", content: "Plan your trip — Vantora Travels" },
@@ -26,8 +29,10 @@ function ContactPage() {
           <dl className="mt-8 space-y-4 text-sm">
             {[
               ["Helpline", s?.helpline],
+              ["Secondary phone", s?.secondary_phone],
               ["WhatsApp", s?.whatsapp],
               ["Email", s?.email],
+              ["Secondary email", s?.secondary_email],
               ["Office", s?.address],
               ["Hours", s?.office_hours],
             ].map(([k, v]) =>
@@ -39,6 +44,8 @@ function ContactPage() {
               ) : null,
             )}
           </dl>
+          {s?.map_link?.startsWith("https://") && <a href={s.map_link} target="_blank" rel="noreferrer" className="mt-6 inline-block text-sm text-primary underline">Get directions</a>}
+          {validMapEmbed(s?.map_embed_url) && <iframe title="Company office location" src={validMapEmbed(s?.map_embed_url) ?? undefined} loading="lazy" referrerPolicy="no-referrer" className="mt-6 h-64 w-full rounded-md border border-border" />}
         </div>
         <div className="rounded-3xl bg-card p-8 ring-1 ring-black/5">
           <EnquiryForm />

@@ -8,6 +8,8 @@ import { imageFor, rupees } from "@/lib/images";
 export const Route = createFileRoute("/destinations/$slug")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Destination guide — Vantora Travels" },
       {
         name: "description",

@@ -1,11 +1,14 @@
 import { useState } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
+import { CompanyBrand } from "@/components/site/CompanyBrand";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Admin sign in — Vantora Travels" },
       { name: "description", content: "Sign in to manage packages, bookings and website content." },
       { property: "og:title", content: "Admin sign in — Vantora Travels" },
@@ -50,7 +53,7 @@ function AuthPage() {
   return (
     <div className="grid min-h-screen place-items-center bg-primary px-4">
       <div className="w-full max-w-sm rounded-3xl bg-card p-8">
-        <Link to="/" className="font-display text-lg">Vantora Travels</Link>
+        <CompanyBrand />
         <h1 className="mt-4 text-2xl">{mode === "in" ? "Admin sign in" : "Create admin account"}</h1>
         <p className="mt-1 text-xs text-foreground/55">The first account created becomes the administrator.</p>
         <form onSubmit={onSubmit} className="mt-6 grid gap-3">

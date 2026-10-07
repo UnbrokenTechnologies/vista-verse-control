@@ -608,44 +608,89 @@ export type Database = {
       site_settings: {
         Row: {
           address: string | null
+          cin_number: string | null
+          city: string | null
           company_name: string
+          country: string | null
           email: string | null
+          favicon_url: string | null
           footer_about: string | null
+          gst_number: string | null
           helpline: string | null
           id: string
+          legal_name: string | null
+          logo_url: string | null
+          map_embed_url: string | null
+          map_link: string | null
           office_hours: string | null
+          pan_number: string | null
+          postal_code: string | null
+          secondary_email: string | null
+          secondary_phone: string | null
+          state: string | null
           tagline: string | null
           topbar_enabled: boolean
           topbar_message: string | null
           updated_at: string
+          website_url: string | null
           whatsapp: string | null
         }
         Insert: {
           address?: string | null
+          cin_number?: string | null
+          city?: string | null
           company_name?: string
+          country?: string | null
           email?: string | null
+          favicon_url?: string | null
           footer_about?: string | null
+          gst_number?: string | null
           helpline?: string | null
           id?: string
+          legal_name?: string | null
+          logo_url?: string | null
+          map_embed_url?: string | null
+          map_link?: string | null
           office_hours?: string | null
+          pan_number?: string | null
+          postal_code?: string | null
+          secondary_email?: string | null
+          secondary_phone?: string | null
+          state?: string | null
           tagline?: string | null
           topbar_enabled?: boolean
           topbar_message?: string | null
           updated_at?: string
+          website_url?: string | null
           whatsapp?: string | null
         }
         Update: {
           address?: string | null
+          cin_number?: string | null
+          city?: string | null
           company_name?: string
+          country?: string | null
           email?: string | null
+          favicon_url?: string | null
           footer_about?: string | null
+          gst_number?: string | null
           helpline?: string | null
           id?: string
+          legal_name?: string | null
+          logo_url?: string | null
+          map_embed_url?: string | null
+          map_link?: string | null
           office_hours?: string | null
+          pan_number?: string | null
+          postal_code?: string | null
+          secondary_email?: string | null
+          secondary_phone?: string | null
+          state?: string | null
           tagline?: string | null
           topbar_enabled?: boolean
           topbar_message?: string | null
           updated_at?: string
+          website_url?: string | null
           whatsapp?: string | null
         }
         Relationships: []

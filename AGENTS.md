@@ -10,5 +10,7 @@
 <!-- LOVABLE:END -->
 
 - Public site reads content with the browser client + TanStack Query hooks in src/lib/cms.ts; RLS allows anon reads of active rows only. Why: keeps all content database-driven and editable from admin.
-- Admin panel lives under src/routes/_authenticated/admin.*, gated by has_role('admin'); content tables are edited through the generic CrudTable component. Why: one consistent editor for every content table.
+- Admin panel lives under src/routes/_authenticated/admin.*, gated by has_role('admin'); content tables use CrudTable, while company settings use a dedicated grouped editor. Why: singleton company settings need branding previews and file uploads.
+- Company branding is shared through CompanyBrand and CompanyFavicon, backed by site_settings and signed company-assets storage URLs. Why: consistent identity across public and admin pages without requiring public storage buckets.
+- Company maps accept validated Google Maps embed URLs and location links rather than automatic address lookups. Why: preserve user-chosen location without introducing billable map searches.
 - First account to sign up becomes admin (handle_new_user trigger). Why: bootstraps the owner without manual setup.

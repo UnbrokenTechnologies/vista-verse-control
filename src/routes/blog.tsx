@@ -5,6 +5,8 @@ import { useBlogPosts } from "@/lib/cms";
 export const Route = createFileRoute("/blog")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Travel blog & guides — Vantora Travels" },
       { name: "description", content: "Destination guides, best times to visit and budget tips from our travel desk." },
       { property: "og:title", content: "Travel blog — Vantora Travels" },

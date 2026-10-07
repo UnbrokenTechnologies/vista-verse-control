@@ -4,6 +4,7 @@ import { CrudTable } from "@/components/admin/CrudTable";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/admin/packages")({
+  head: () => ({ meta: [{ title: "Packages — Vantora Travels Admin" }, { name: "description", content: "Manage packages for Vantora Travels." }, { property: "og:title", content: "Packages — Vantora Travels Admin" }, { property: "og:description", content: "Manage packages for Vantora Travels." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: PackagesAdmin,
 });
 
