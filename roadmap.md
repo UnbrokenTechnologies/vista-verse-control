@@ -1,9 +1,9 @@
 # Roadmap
 
 ## Company settings request
-- [ ] Expand company identity, two phones/emails, location and registration details
-- [ ] Add logo/favicon uploads and shared branding across public pages and admin
-- [ ] Verify saving and public read-back
+- [x] Expand company identity, two phones/emails, location and registration details
+- [x] Add logo/favicon uploads and shared branding across public pages and admin
+- [x] Verify saving and public read-back (including uploads and signed-out branding)
 
 ## Done
 - [x] Database for all website content, packages, destinations, bookings, enquiries
