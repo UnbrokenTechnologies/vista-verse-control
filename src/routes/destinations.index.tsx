@@ -6,6 +6,8 @@ import { imageFor, rupees } from "@/lib/images";
 export const Route = createFileRoute("/destinations/")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Destinations we plan trips to — Vantora Travels" },
       {
         name: "description",

@@ -5,6 +5,8 @@ import { useSiteSettings, useStats } from "@/lib/cms";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "About us — Vantora Travels" },
       { name: "description", content: "Who we are, how we plan trips and why travellers keep coming back." },
       { property: "og:title", content: "About Vantora Travels" },

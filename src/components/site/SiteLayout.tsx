@@ -4,18 +4,6 @@ import { Menu, Phone, MessageCircle, X } from "lucide-react";
 import { useNavItems, useSiteSettings } from "@/lib/cms";
 import { CompanyBrand } from "./CompanyBrand";
 
-function Brand({ settings }: { settings?: { company_name?: string } | null | undefined }) {
-  const name = settings?.company_name ?? "Vantora Travels";
-  return (
-    <Link to="/" className="flex items-center gap-2">
-      <span className="grid size-8 place-items-center rounded-md bg-primary font-display text-sm font-semibold text-primary-foreground">
-        {name.charAt(0)}
-      </span>
-      <span className="font-display text-lg tracking-tight">{name}</span>
-    </Link>
-  );
-}
-
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   const { data: settings } = useSiteSettings();
   const { data: nav } = useNavItems();

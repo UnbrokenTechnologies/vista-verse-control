@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { CompanyBrand } from "@/components/site/CompanyBrand";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({ meta: [{ title: "Admin panel — Vantora Travels" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Admin panel — Vantora Travels" }, { name: "description", content: "Manage Vantora Travels website content and bookings." }, { property: "og:title", content: "Admin panel — Vantora Travels" }, { property: "og:description", content: "Website content and booking management." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   component: AdminLayout,
 });
 

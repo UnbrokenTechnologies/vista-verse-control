@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CrudTable } from "@/components/admin/CrudTable";
 
 export const Route = createFileRoute("/_authenticated/admin/enquiries")({
+  head: () => ({ meta: [{ title: "Enquiries — Vantora Travels Admin" }, { name: "description", content: "Manage enquiries for Vantora Travels." }, { property: "og:title", content: "Enquiries — Vantora Travels Admin" }, { property: "og:description", content: "Manage enquiries for Vantora Travels." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: () => (
     <CrudTable
       table="enquiries" title="Enquiries" orderBy="created_at" ascending={false} canCreate={false}

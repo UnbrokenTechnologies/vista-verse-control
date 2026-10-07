@@ -19,6 +19,8 @@ export const Route = createFileRoute("/packages/")({
   }),
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Tour packages — Vantora Travels" },
       {
         name: "description",

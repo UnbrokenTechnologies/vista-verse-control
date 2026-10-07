@@ -5,6 +5,8 @@ import { useOffers } from "@/lib/cms";
 export const Route = createFileRoute("/offers")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Holiday offers & discount codes — Vantora Travels" },
       { name: "description", content: "Current holiday deals, early-bird discounts and coupon codes on tour packages." },
       { property: "og:title", content: "Holiday offers — Vantora Travels" },

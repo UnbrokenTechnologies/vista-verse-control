@@ -7,6 +7,8 @@ import { validMapEmbed } from "@/components/site/CompanyBrand";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Contact us & plan your trip — Vantora Travels" },
       { name: "description", content: "Call, WhatsApp or send an enquiry — a travel expert replies within 2 hours." },
       { property: "og:title", content: "Plan your trip — Vantora Travels" },
