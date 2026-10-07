@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, Phone, MessageCircle, X } from "lucide-react";
 import { useNavItems, useSiteSettings } from "@/lib/cms";
+import { CompanyBrand } from "./CompanyBrand";
 
 function Brand({ settings }: { settings?: { company_name?: string } | null | undefined }) {
   const name = settings?.company_name ?? "Vantora Travels";
@@ -52,7 +53,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
 
       <header className="sticky top-0 z-30 border-b border-primary/10 bg-background/70 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
-          <Brand settings={settings} />
+          <div className="min-w-0 max-w-[55%] lg:max-w-[25%]"><CompanyBrand /></div>
           <nav className="hidden items-center gap-7 text-sm text-foreground/70 lg:flex">
             {(nav ?? []).map((item) => (
               <Link
@@ -103,14 +104,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
       <footer className="bg-primary text-primary-foreground/80">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
-            <div className="mb-3 flex items-center gap-2">
-              <span className="grid size-8 place-items-center rounded-md bg-primary-foreground/10 font-display text-sm font-semibold text-primary-foreground">
-                {(settings?.company_name ?? "V").charAt(0)}
-              </span>
-              <span className="font-display text-lg text-primary-foreground">
-                {settings?.company_name ?? "Vantora Travels"}
-              </span>
-            </div>
+            <div className="mb-3"><CompanyBrand inverse /></div>
             <p className="max-w-[36ch] text-sm text-primary-foreground/60">{settings?.footer_about}</p>
           </div>
           <div>
@@ -148,9 +142,13 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
             <p className="mb-3 text-sm font-medium text-primary-foreground">Support</p>
             <ul className="space-y-2 text-sm text-primary-foreground/60">
               {settings?.helpline && <li>Helpline {settings.helpline}</li>}
+              {settings?.secondary_phone && <li><a href={`tel:${settings.secondary_phone}`}>{settings.secondary_phone}</a></li>}
               {settings?.email && <li>{settings.email}</li>}
+              {settings?.secondary_email && <li><a href={`mailto:${settings.secondary_email}`}>{settings.secondary_email}</a></li>}
               {settings?.office_hours && <li>{settings.office_hours}</li>}
               {settings?.address && <li>{settings.address}</li>}
+              {settings?.gst_number && <li>GSTIN: {settings.gst_number}</li>}
+              {settings?.cin_number && <li className="break-all">CIN: {settings.cin_number}</li>}
             </ul>
           </div>
         </div>
