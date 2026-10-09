@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, Phone, MessageCircle, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import { useNavItems, useSiteSettings } from "@/lib/cms";
 import { CompanyBrand } from "./CompanyBrand";
+import { WhatsAppFloat, WhatsAppIcon } from "./WhatsAppFloat";
 
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   const { data: settings } = useSiteSettings();
@@ -31,7 +32,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
                   rel="noreferrer"
                   className="flex items-center gap-1.5 hover:text-accent"
                 >
-                  <MessageCircle className="size-3.5" /> WhatsApp
+                  <WhatsAppIcon className="size-3.5" /> WhatsApp
                 </a>
               )}
             </div>
@@ -149,6 +150,8 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </footer>
+
+      <WhatsAppFloat />
     </div>
   );
 }
