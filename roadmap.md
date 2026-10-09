@@ -4,6 +4,7 @@
 - [x] Expand company identity, two phones/emails, location and registration details
 - [x] Add logo/favicon uploads and shared branding across public pages and admin
 - [x] Verify saving and public read-back (including uploads and signed-out branding)
+- [x] Show an interactive Contact page map from the saved company address
 
 ## Done
 - [x] Database for all website content, packages, destinations, bookings, enquiries
