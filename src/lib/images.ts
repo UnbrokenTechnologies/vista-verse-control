@@ -17,9 +17,17 @@ const bySlug: Record<string, string> = {
   thailand,
 };
 
+/** Images uploaded in the admin panel are stored as company-assets paths; external ones are plain URLs. */
+export function storageImage(value?: string | null) {
+  if (!value) return null;
+  if (/^https?:\/\//.test(value)) return value;
+  return `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/company-assets/${value.replace(/^\/+/, "")}`;
+}
+
 /** Falls back to a sensible photo when no image has been uploaded in the admin panel yet. */
 export function imageFor(slug: string | null | undefined, uploaded?: string | null) {
-  if (uploaded) return uploaded;
+  const resolved = storageImage(uploaded);
+  if (resolved) return resolved;
   if (!slug) return kerala;
   for (const key of Object.keys(bySlug)) {
     if (slug.includes(key)) return bySlug[key]!;
