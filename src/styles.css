@@ -39,6 +39,10 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-dark: var(--whatsapp-dark);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-presence: var(--presence);
   --color-paper: var(--paper);
   --color-ink: var(--foreground);
   --color-chart-1: var(--chart-1);
@@ -55,6 +59,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
   --shadow-panel: 0 24px 60px -30px oklch(0.25 0.028 200 / 0.5);
+  --shadow-whatsapp: 0 18px 38px -18px oklch(0.55 0.15 154 / 0.55);
 }
 
 :root {
@@ -83,6 +88,10 @@
   --border: oklch(0.885 0.012 200);
   --input: oklch(0.885 0.012 200);
   --ring: oklch(0.53 0.058 196);
+  --whatsapp: oklch(0.77 0.17 154);
+  --whatsapp-dark: oklch(0.66 0.16 155);
+  --whatsapp-foreground: oklch(0.99 0.004 154);
+  --presence: oklch(0.88 0.13 162);
   --chart-1: oklch(0.375 0.046 205);
   --chart-2: oklch(0.53 0.058 196);
   --chart-3: oklch(0.762 0.105 62);
