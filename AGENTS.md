@@ -14,3 +14,4 @@
 - Company branding is shared through CompanyBrand and CompanyFavicon, backed by site_settings and signed company-assets storage URLs. Why: consistent identity across public and admin pages without requiring public storage buckets.
 - Company maps accept validated Google Maps embed URLs and location links rather than automatic address lookups. Why: preserve user-chosen location without introducing billable map searches.
 - First account to sign up becomes admin (handle_new_user trigger). Why: bootstraps the owner without manual setup.
+- The floating WhatsApp chat pill is rendered once from SiteLayout (src/components/site/WhatsAppFloat.tsx) and reads its number from site_settings; WhatsApp brand colours live as --whatsapp/--presence tokens in src/styles.css. Why: one shared entry point keeps the pill on every public page, and the brand green stays themeable instead of a hardcoded hex.
