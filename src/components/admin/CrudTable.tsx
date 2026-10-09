@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { ImagePlus, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { storageImage } from "@/lib/images";
 
 export type Field = {
   key: string;
   label: string;
-  type?: "text" | "textarea" | "number" | "bool" | "list" | "date" | "select";
+  type?: "text" | "textarea" | "number" | "bool" | "list" | "date" | "select" | "image";
   options?: { value: string; label: string }[];
   required?: boolean;
+  placeholder?: string;
 };
 
 type Row = Record<string, unknown> & { id: string };
@@ -104,7 +106,15 @@ export function CrudTable({
               <tr key={row.id} className="hover:bg-primary/5">
                 {columns.map((c) => (
                   <td key={c} className="max-w-xs truncate px-5 py-3">
-                    {show(row[c])}
+                    {fields.find((f) => f.key === c)?.type === "image" && row[c] ? (
+                      <img
+                        src={storageImage(String(row[c])) ?? ""}
+                        alt=""
+                        className="h-10 w-14 rounded-lg object-cover"
+                      />
+                    ) : (
+                      show(row[c])
+                    )}
                   </td>
                 ))}
                 <td className="px-5 py-3 text-right whitespace-nowrap">
@@ -146,12 +156,20 @@ function EditDialog({
 }) {
   const input =
     "w-full rounded-xl bg-background px-3 py-2 text-sm ring-1 ring-primary/15 outline-none focus:ring-2 focus:ring-ring";
+  const imageFields = fields.filter((f) => f.type === "image");
+  const [images, setImages] = useState<Record<string, string | null>>(() =>
+    Object.fromEntries(imageFields.map((f) => [f.key, (row[f.key] as string | null) ?? null])),
+  );
 
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const out: Record<string, unknown> = {};
     for (const field of fields) {
+      if (field.type === "image") {
+        out[field.key] = images[field.key] ?? null;
+        continue;
+      }
       const raw = f.get(field.key);
       switch (field.type) {
         case "bool":
@@ -180,7 +198,7 @@ function EditDialog({
         <div className="grid gap-4 sm:grid-cols-2">
           {fields.map((field) => {
             const value = row[field.key];
-            const wide = field.type === "textarea" || field.type === "list";
+            const wide = field.type === "textarea" || field.type === "list" || field.type === "image";
             return (
               <label key={field.key} className={`text-xs text-foreground/60 ${wide ? "sm:col-span-2" : ""}`}>
                 <span className="mb-1 block">{field.label}</span>
@@ -202,6 +220,11 @@ function EditDialog({
                       </option>
                     ))}
                   </select>
+                ) : field.type === "image" ? (
+                  <ImageField
+                    value={images[field.key] ?? null}
+                    onChange={(next) => setImages((prev) => ({ ...prev, [field.key]: next }))}
+                  />
                 ) : (
                   <input
                     name={field.key}
@@ -230,6 +253,82 @@ function EditDialog({
           <button className="rounded-full bg-primary px-5 py-2 text-sm text-primary-foreground">Save</button>
         </div>
       </form>
+    </div>
+  );
+}
+
+function ImageField({ value, onChange }: { value: string | null; onChange: (next: string | null) => void }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(false);
+  const src = storageImage(value);
+
+  async function upload(file?: File) {
+    if (!file) return;
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 20 * 1024 * 1024) {
+      toast.error("Choose a PNG, JPG or WebP image under 20 MB.");
+      return;
+    }
+    setBusy(true);
+    setError(false);
+    try {
+      const bitmap = await createImageBitmap(file);
+      const max = 1600;
+      const ratio = Math.min(1, max / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(bitmap.width * ratio));
+      canvas.height = Math.max(1, Math.round(bitmap.height * ratio));
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Image processing is unavailable.");
+      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      bitmap.close();
+      const blob = await new Promise<Blob>((resolve, reject) =>
+        canvas.toBlob((result) => (result ? resolve(result) : reject(new Error("Image processing failed."))), "image/jpeg", 0.85),
+      );
+      const path = `packages/${crypto.randomUUID()}.jpg`;
+      const { error } = await supabase.storage.from("company-assets").upload(path, blob, { contentType: "image/jpeg" });
+      if (error) throw error;
+      onChange(path);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Upload failed");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <div className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-xl bg-background ring-1 ring-primary/15">
+        {src && !error ? (
+          <img src={src} alt="" onError={() => setError(true)} className="size-full object-cover" />
+        ) : (
+          <ImagePlus className="size-6 text-foreground/25" />
+        )}
+      </div>
+      <div className="flex items-center gap-2">
+        <label
+          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-background px-3 py-1.5 text-xs ring-1 ring-primary/20 hover:bg-primary/5 ${busy ? "pointer-events-none opacity-60" : ""}`}
+        >
+          {busy ? <Loader2 className="size-3.5 animate-spin" /> : <ImagePlus className="size-3.5" />}
+          {busy ? "Uploading…" : "Upload photo"}
+          <input
+            aria-label="Upload image"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            className="sr-only"
+            onChange={(e) => { upload(e.target.files?.[0]); e.target.value = ""; }}
+          />
+        </label>
+        {value && (
+          <button
+            type="button"
+            onClick={() => onChange(null)}
+            className="rounded-full px-2 py-1 text-xs text-destructive hover:bg-destructive/10"
+          >
+            Remove
+          </button>
+        )}
+      </div>
+      {value && <span className="w-full break-all text-[10px] text-foreground/40">{value}</span>}
     </div>
   );
 }
