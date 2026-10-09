@@ -20,6 +20,14 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   const { data: s } = useSiteSettings();
+  const savedAddress = [s?.address, s?.city, s?.state, s?.postal_code, s?.country].filter(Boolean).join(", ");
+  const configuredMap = validMapEmbed(s?.map_embed_url);
+  const mapUrl = configuredMap || (savedAddress ? `https://www.google.com/maps?q=${encodeURIComponent(savedAddress)}&output=embed` : null);
+  const directionsUrl = s?.map_link?.startsWith("https://")
+    ? s.map_link
+    : savedAddress
+      ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(savedAddress)}`
+      : null;
   return (
     <SiteLayout>
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_1.4fr]">
@@ -44,8 +52,8 @@ function ContactPage() {
               ) : null,
             )}
           </dl>
-          {s?.map_link?.startsWith("https://") && <a href={s.map_link} target="_blank" rel="noreferrer" className="mt-6 inline-block text-sm text-primary underline">Get directions</a>}
-          {validMapEmbed(s?.map_embed_url) && <iframe title="Company office location" src={validMapEmbed(s?.map_embed_url) ?? undefined} loading="lazy" referrerPolicy="no-referrer" className="mt-6 h-64 w-full rounded-md border border-border" />}
+          {directionsUrl && <a href={directionsUrl} target="_blank" rel="noreferrer" className="mt-6 inline-block text-sm text-primary underline">Get directions</a>}
+          {mapUrl && <iframe title={`Map showing ${savedAddress || "company office location"}`} src={mapUrl} loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade" className="mt-6 h-72 w-full rounded-md border border-border" />}
         </div>
         <div className="rounded-3xl bg-card p-8 ring-1 ring-black/5">
           <EnquiryForm />
